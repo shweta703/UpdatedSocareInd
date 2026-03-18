@@ -1,0 +1,242 @@
+/* ============================================================
+   SOCARE IND – Responsive Stylesheet
+   Breakpoints: 1024 | 768 | 480
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat-card:nth-child(3) {
+        border-top: 1px solid var(--gray-4);
+    }
+
+    .stat-card:nth-child(4) {
+        border-top: 1px solid var(--gray-4);
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .split-section {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .split-section.reverse {
+        direction: ltr;
+    }
+
+    .split-img img {
+        height: 280px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mv-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 72px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 64px;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+
+    .section-sm {
+        padding: 40px 0;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero h1 {
+        font-size: 1.85rem;
+    }
+
+    .hero p {
+        font-size: .95rem;
+    }
+
+    .hero-actions {
+        gap: 12px;
+    }
+
+    .hero-page {
+        min-height: 240px;
+    }
+
+    .hero-page h1 {
+        font-size: 1.6rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        gap: 8px;
+        padding-left: 16px;
+        border-left: 3px solid var(--primary-light);
+    }
+
+    .timeline-year {
+        text-align: left;
+        width: auto;
+    }
+
+    .timeline-dot {
+        display: none;
+    }
+
+    .donate-panel {
+        padding: 24px;
+    }
+
+    .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .anthem-lyric-card {
+        padding: 28px 20px;
+    }
+
+    .anthem-lyric-card pre {
+        font-size: .95rem;
+        line-height: 2;
+    }
+
+    .cta-banner {
+        padding: 52px 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .lightbox-prev {
+        left: -10px;
+    }
+
+    .lightbox-next {
+        right: -10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero h1 {
+        font-size: 1.55rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: .88rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cards-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-img {
+        height: 180px;
+    }
+
+    .mv-card {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-logo-text span:last-child {
+        display: none;
+    }
+
+    .contact-form {
+        padding: 24px 18px;
+    }
+
+    .program-card {
+        min-height: 220px;
+    }
+}

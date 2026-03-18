@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Get in touch with Socare Ind. Whether you want to volunteer, visit, or support our cause, we're here to help.">
+    <title>How You Can Help | Socare Ind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Socare Ind Home">
+                <img src="img/SoCare-Branding-Logo.png" alt="Socare Ind Logo" class="nav-logo-img" style="height: 40px;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About &amp; Impact</a></li>
+                <li><a href="programs.html">Programs &amp; Facilities</a></li>
+                <li><a href="challenges.html">Challenges &amp; Response</a></li>
+                <li><a href="contact.html" class="active">How You Can Help</a></li>
+                <li><a href="reports.html">Reports &amp; Transparency</a></li>
+            </ul>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+                <a href="reports.html" class="nav-donate">Donate</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Impact</a>
+        <a href="programs.html">Programs &amp; Facilities</a>
+        <a href="challenges.html">Challenges &amp; Response</a>
+        <a href="contact.html">How You Can Help</a>
+        <a href="reports.html">Reports &amp; Transparency</a>
+        <a href="reports.html" class="mob-donate">Donate Now</a>
+    </div>
+
+    <main>
+        <!-- ══════════ HERO ══════════ -->
+        <header class="hero-v2" style="background-image: url('img/Socare-gallery-11.jpg');">
+            <div class="hero-v2-overlay"></div>
+            <div class="wrap">
+                <div class="hero-v2-content">
+                    <h1 class="reveal">How You Can Help</h1>
+                    <p class="reveal">Your time, support, and voice can make a world of difference. Connect with us to see how you can be a part of our journey.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ══════════ CONTACT OPTIONS ══════════ -->
+        <section class="sec-pad bg-white" aria-labelledby="contact-heading">
+            <div class="wrap">
+                <div class="split-2-start">
+                    <!-- Left: Contact Details -->
+                    <div class="reveal-l">
+                        <span class="form-label-v2" style="color: var(--orange); margin-bottom: 10px;">Get in Touch</span>
+                        <h2 class="heading" id="contact-heading" style="text-align: left; margin-bottom: 20px;">Contact Information</h2>
+                        <p style="margin-bottom: 40px; color: #666;">Feel free to reach out to us for more information on how to support Socare Ind, visit our centers, or discuss collaboration opportunities.</p>
+
+                        <div class="contact-info-v2">
+                            <div class="contact-card-v2 sc">
+                                <div class="contact-icon-v2">📍</div>
+                                <div class="contact-details-v2">
+                                    <h4>Our Office</h4>
+                                    <p>No. 222, 6th Cross, 3rd Main, Laggere, Peenya, Bangalore - 560058</p>
+                                </div>
+                            </div>
+                            <div class="contact-card-v2 sc">
+                                <div class="contact-icon-v2">📞</div>
+                                <div class="contact-details-v2">
+                                    <h4>Phone</h4>
+                                    <p>+91 80 2839 0013 / +91 94480 74013</p>
+                                </div>
+                            </div>
+                            <div class="contact-card-v2 sc">
+                                <div class="contact-icon-v2">✉️</div>
+                                <div class="contact-details-v2">
+                                    <h4>Email</h4>
+                                    <p>info@socarengo.com / socare.ind@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Message Form -->
+                    <div class="reveal-r">
+                        <div class="form-card-v2">
+                            <h3 style="margin-bottom: 30px; font-weight: 800;">Send a Message</h3>
+                            <form id="contactForm">
+                                <div class="form-row-v2">
+                                    <div class="form-group-v2">
+                                        <label for="name" class="form-label-v2">Full Name</label>
+                                        <input type="text" id="name" class="form-input-v2" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="form-group-v2">
+                                        <label for="email" class="form-label-v2">Email Address</label>
+                                        <input type="email" id="email" class="form-input-v2" placeholder="your@email.com" required>
+                                    </div>
+                                </div>
+                                <div class="form-group-v2">
+                                    <label for="subject" class="form-label-v2">Subject</label>
+                                    <select id="subject" class="form-input-v2">
+                                        <option value="volunteer">Volunteer Interest</option>
+                                        <option value="donation">Donation Inquiry</option>
+                                        <option value="visit">Visit Request</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-v2">
+                                    <label for="message" class="form-label-v2">Message</label>
+                                    <textarea id="message" class="form-input-v2" rows="4" placeholder="How can we help?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-submit-v2">
+                                    <span>Send Message</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                </button>
+                            </form>
+                            <div id="formStatus" class="form-success" style="display: none; margin-top: 25px;">
+                                Message sent successfully! We will get back to you soon.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps (Refined Size) -->
+                <div class="map-wrap-v2 reveal">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.2758223651!2d77.5255476!3d13.0180749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d96979d37bb%3A0xa6196236b2f67606!2sSOCARE%20Ind%20Hostel!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" 
+                        width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-minimal">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>About Us</h5>
+                    <ul role="list">
+                        <li><a href="about.html">Our Mission</a></li>
+                        <li><a href="about.html">Our Journey</a></li>
+                        <li><a href="about.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>What We Do</h5>
+                    <ul role="list">
+                        <li><a href="programs.html">Facilities</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Get Involved</h5>
+                    <ul role="list">
+                        <li><a href="reports.html">Donate</a></li>
+                        <li><a href="contact.html">Volunteer</a></li>
+                        <li><a href="about.html">Awards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Transparency</h5>
+                    <ul role="list">
+                        <li><a href="reports.html">Annual Reports</a></li>
+                        <li><a href="reports.html">Tax Status</a></li>
+                        <li><a href="reports.html">Impact Statistics</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #eee;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <p style="font-size: 0.85rem; color: #999;">© 2025 Socare Ind – Bangalore, India. All rights reserved.</p>
+                    <div style="display: flex; gap: 15px; font-size: 0.9rem; color: #666;">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <button class="back-top" id="backTop">↑</button>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

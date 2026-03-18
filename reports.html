@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Transparency | Socare Ind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Socare Ind Home" style="gap: 0;">
+                <img src="img/SoCare-Branding-Logo.png" alt="Socare Ind Logo" class="nav-logo-img"
+                    style="height: 40px; margin-top: 0;">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About & Impact</a></li>
+                <li><a href="programs.html">Programs & Facilities</a></li>
+                <li><a href="challenges.html">Challenges & Response</a></li>
+                <li><a href="contact.html">How You Can Help</a></li>
+                <li><a href="reports.html" class="active">Reports & Transparency</a></li>
+            </ul>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+                <a href="#" class="nav-donate">Donate</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About & Impact</a>
+        <a href="programs.html">Programs & Facilities</a>
+        <a href="challenges.html">Challenges & Response</a>
+        <a href="contact.html">How You Can Help</a>
+        <a href="reports.html">Reports & Transparency</a>
+        <a href="reports.html" class="mob-donate">Donate Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 400px; text-align: center;">
+        <div class="hero-bg" style="background-image: url('img/Socare-gallery-13.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" style="text-align: center;">
+            <div class="hero-text" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h1 class="reveal">Reports & Transparency</h1>
+                <p class="reveal" style="margin: 0 auto; max-width: 700px; line-height: 1.7;">We believe in complete
+                    accountability. Explore our annual reports and see how your contributions are making a tangible
+                    difference.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="challenges-sec" style="padding: 100px 0; background: #fff;">
+        <div class="wrap">
+            <div class="ch-split reveal" style="align-items: start; gap: 80px;">
+
+                <!-- Donation Left -->
+                <div class="reveal-l" style="flex: 1.2;">
+                    <span
+                        style="display:inline-block; color:var(--orange); font-size:.75rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin-bottom:14px;">Support
+                        Our Cause</span>
+                    <h2 style="font-size: 2.2rem; font-weight: 800; color: #111; line-height: 1.2;">Make an Impact</h2>
+                    <div
+                        style="width: 40px; height: 3px; background: var(--orange); margin-top: 24px; border-radius: 2px; margin-bottom: 30px;">
+                    </div>
+                    <p style="margin-bottom: 40px; color: #666; font-size: 1rem; line-height: 1.7;">Your donation
+                        directly supports the education, nutrition, and wellbeing of children in our care. Choose a
+                        contribution level or enter a custom amount.</p>
+
+                    <div class="dpanel">
+                        <div class="dgrid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;">
+                            <button class="dbtn" data-amt="500" style="padding: 12px; border-radius: 8px;">₹500</button>
+                            <button class="dbtn selected" data-amt="1000"
+                                style="padding: 12px; border-radius: 8px;">₹1000</button>
+                            <button class="dbtn" data-amt="2000" style="padding: 12px; border-radius: 8px;">₹2000</button>
+                            <button class="dbtn" data-amt="5000" style="padding: 12px; border-radius: 8px;">₹5000</button>
+                            <button class="dbtn" data-amt="10000" style="padding: 12px; border-radius: 8px;">₹10000</button>
+                            <button class="dbtn" data-amt="0" style="padding: 12px; border-radius: 8px;">Other</button>
+                        </div>
+                        <input type="number" class="dinput" style="padding: 14px; margin-bottom: 24px;"
+                            placeholder="Enter custom amount (₹)">
+                        <a href="#" class="btn-resp"
+                            style="width: 100%; text-align: center; padding: 16px; font-weight: 700; border-radius: 8px;">Next:
+                            Payment Details</a>
+                        <p
+                            style="font-size: 0.75rem; color: var(--text-light); margin-top: 20px; text-align: center; line-height: 1.6;">
+                            All donations are tax-exempt under 80G in India. You will receive a receipt via email.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Active Campaigns -->
+                <div class="reveal-r" style="flex: 1.2;">
+                    <h2 style="text-align: left; margin-bottom: 40px; font-size: 2.2rem; font-weight: 800;">Active
+                        Campaigns</h2>
+
+                    <div class="pcard sc"
+                        style="margin-bottom: 24px; padding: 30px; background: #fbfbfb; border-radius: 12px; border: 1px solid #f0f0f0;">
+                        <div class="pcard-body">
+                            <h4 style="margin-bottom: 12px; font-size: 1.2rem; font-weight: 700;">Support Education
+                                &amp; Care</h4>
+                            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 20px;">Providing
+                                high-quality schooling, nutritious meals, and safe residential hostels for the children
+                                of prisoners.</p>
+                            <div class="pbar-wrap">
+                                <div class="pbar" style="height: 10px; background: #eee; border-radius: 10px;">
+                                    <div class="pbar-fill"
+                                        style="width: 85%; height: 100%; background: var(--orange); border-radius: 10px;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-light); margin-top:10px;">
+                                    <strong>85% Utilized</strong>
+                                    <span>Ongoing Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pcard sc"
+                        style="padding: 30px; background: #fbfbfb; border-radius: 12px; border: 1px solid #f0f0f0;">
+                        <div class="pcard-body">
+                            <h4 style="margin-bottom: 12px; font-size: 1.2rem; font-weight: 700;">Infrastructure
+                                Maintenance</h4>
+                            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 20px;">Maintaining our
+                                modern hostels in Bangalore and Kalaburagi, including solar grids and IT labs.</p>
+                            <div class="pbar-wrap">
+                                <div class="pbar" style="height: 10px; background: #eee; border-radius: 10px;">
+                                    <div class="pbar-fill"
+                                        style="width: 60%; height: 100%; background: var(--orange); border-radius: 10px;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-light); margin-top:10px;">
+                                    <strong>60% Funded</strong>
+                                    <span>Maintenance Goal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ REPORTS & TRANSPARENCY ══════════ -->
+    <section class="reports-sec" style="padding: 100px 0; background: #fbfbfb;">
+        <div class="wrap">
+            <h2 class="heading reveal" style="text-align: center; margin-bottom: 60px;">Reports &amp; Transparency</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+
+                <!-- Report Card 1 -->
+                <div class="reveal sc"
+                    style="background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 25px rgba(0,0,0,0.03);">
+                    <div style="font-size: 2rem; margin-bottom: 24px; color: #a5a5d0;">📄</div>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; color: #111;">Annual Report
+                        2023</h3>
+                    <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 30px; flex-grow: 1;">
+                        A comprehensive overview of our activities, financial performance, and impact achievements
+                        throughout 2023.
+                    </p>
+                    <a href="#"
+                        style="display: block; width: 100%; text-align: center; padding: 15px; border: 2px solid var(--orange); color: var(--orange); font-weight: 700; font-size: 0.95rem; border-radius: 8px; text-decoration: none; transition: 0.3s;"
+                        onmouseover="this.style.background='var(--orange)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='var(--orange)';">Download
+                        Now</a>
+                </div>
+
+                <!-- Report Card 2 -->
+                <div class="reveal sc"
+                    style="background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 25px rgba(0,0,0,0.03);">
+                    <div style="font-size: 2rem; margin-bottom: 24px;">📊</div>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; color: #111;">Impact Report
+                        2022-23</h3>
+                    <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 30px; flex-grow: 1;">
+                        A detailed analysis of the measurable outcomes and social impact generated by our various
+                        programs.
+                    </p>
+                    <a href="#"
+                        style="display: block; width: 100%; text-align: center; padding: 15px; border: 2px solid var(--orange); color: var(--orange); font-weight: 700; font-size: 0.95rem; border-radius: 8px; text-decoration: none; transition: 0.3s;"
+                        onmouseover="this.style.background='var(--orange)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='var(--orange)';">Download
+                        Now</a>
+                </div>
+
+                <!-- Report Card 3 -->
+                <div class="reveal sc"
+                    style="background: #fff; border: 1px solid #eee; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; box-shadow: 0 4px 25px rgba(0,0,0,0.03);">
+                    <div style="font-size: 2rem; margin-bottom: 24px; color: #4b92f7;">🛡️</div>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; color: #111;">Financial
+                        Statements</h3>
+                    <p style="font-size: 0.95rem; color: #666; line-height: 1.7; margin-bottom: 30px; flex-grow: 1;">
+                        Independently audited reports ensuring full financial disclosure and accountability in all our
+                        operations.
+                    </p>
+                    <a href="#"
+                        style="display: block; width: 100%; text-align: center; padding: 15px; border: 2px solid var(--orange); color: var(--orange); font-weight: 700; font-size: 0.95rem; border-radius: 8px; text-decoration: none; transition: 0.3s;"
+                        onmouseover="this.style.background='var(--orange)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='var(--orange)';">Download
+                        Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="challenges-sec" style="padding: 100px 0; background: #fff;">
+        <div class="wrap" style="text-align: center;">
+            <h2 class="heading reveal" style="margin-bottom: 60px;">Other Ways to Help</h2>
+            <div class="pgrid" style="grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div class="pcard sc"
+                    style="padding: 40px; border-radius: 16px; border: 1px solid #eee; background: #fbfbfb;">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;">🤝</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 800;">Volunteer</h3>
+                    <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">Give your time and
+                        skills. We need mentors, teachers, and coordinators.</p>
+                    <a href="contact.html" class="lm-btn" style="font-weight: 700; color: var(--orange);">SIGN UP
+                        NOW</a>
+                </div>
+                <div class="pcard sc"
+                    style="padding: 40px; border-radius: 16px; border: 1px solid #eee; background: #fbfbfb;">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;">📢</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 800;">Spread the Word</h3>
+                    <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">Follow us and share our
+                        stories to reach more potential supporters.</p>
+                    <a href="#" class="lm-btn" style="font-weight: 700; color: var(--orange);">FOLLOW US</a>
+                </div>
+                <div class="pcard sc"
+                    style="padding: 40px; border-radius: 16px; border: 1px solid #eee; background: #fbfbfb;">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;">🏢</div>
+                    <h3 style="margin-bottom: 12px; font-weight: 800;">Corporate CSR</h3>
+                    <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 24px;">Partner with your
+                        company for larger impactful projects.</p>
+                    <a href="contact.html" class="lm-btn" style="font-weight: 700; color: var(--orange);">CONTACT US</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-minimal">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>About Us</h5>
+                    <ul role="list">
+                        <li><a href="about.html">Our Mission</a></li>
+                        <li><a href="about.html">Our Journey</a></li>
+                        <li><a href="about.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>What We Do</h5>
+                    <ul role="list">
+                        <li><a href="programs.html">Facilities</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="challenges.html">Challenges</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Get Involved</h5>
+                    <ul role="list">
+                        <li><a href="reports.html">Donate</a></li>
+                        <li><a href="contact.html">Volunteer</a></li>
+                        <li><a href="about.html">Awards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Transparency</h5>
+                    <ul role="list">
+                        <li><a href="reports.html">Annual Reports</a></li>
+                        <li><a href="reports.html">Tax Status</a></li>
+                        <li><a href="reports.html">Impact Statistics</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #eee;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <p style="font-size: 0.85rem; color: #999;">© 2025 Socare Ind – Bangalore, India. All rights reserved.</p>
+                    <div style="display: flex; gap: 15px; font-size: 0.9rem; color: #666;">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="backTop">↑</button>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

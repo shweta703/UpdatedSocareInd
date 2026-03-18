@@ -1,0 +1,193 @@
+/**
+ * SOCARE IND – Website Interactions
+ * Includes: Navbar scroll effects, Mobile Menu, Reveal Animations,
+ * Animated Counters, FAQ Accordion, Donation Logic, and Contact Form.
+ */
+(function () {
+  'use strict';
+
+  /* ── Navbar & Scroll Behavior ─────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const backTop = document.getElementById('backTop');
+
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      // Add background shadow on scroll
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      // Show/hide back-to-top button
+      if (backTop) backTop.classList.toggle('show', window.scrollY > 300);
+    });
+  }
+
+  /* ── Mobile Navigation ────────────────────────────────── */
+  if (hamburger && mobileNav) {
+    const toggleMenu = () => {
+      const open = hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    };
+
+    hamburger.addEventListener('click', toggleMenu);
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ── Back to Top Smooth Scroll ────────────────────────── */
+  if (backTop) {
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ── Intersection Observer for Reveal Animations ─────────── */
+  // Used for .reveal, .reveal-l, .reveal-r, and staggered .sc elements
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      
+      // Handle staggered group animations for cards (.sc)
+      if (el.classList.contains('sc')) {
+        const group = [...el.parentElement.querySelectorAll('.sc')];
+        group.forEach((s, i) => setTimeout(() => s.classList.add('in'), i * 80));
+        revealObserver.unobserve(el);
+      } else {
+        el.classList.add('in');
+        revealObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => revealObserver.observe(el));
+  document.querySelectorAll('.sc').forEach(el => {
+    // Only observe the first element in each staggered group
+    if (el === el.parentElement.querySelector('.sc')) revealObserver.observe(el);
+  });
+
+  /* ── Animated Counters ────────────────────────────────── */
+  const counters = document.querySelectorAll('[data-target]');
+  if (counters.length) {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCount(e.target);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+  }
+
+  /**
+   * Animates a number from 0 to its data-target value
+   * @param {HTMLElement} el - The element containing the counter data
+   */
+  function animateCount(el) {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const divisor = +(el.dataset.divisor || 1);
+    const decimals = +(el.dataset.decimals || 0);
+    const duration = 1500;
+    const fps = 60;
+    const steps = duration / (1000 / fps);
+    let i = 0;
+    
+    const tick = setInterval(() => {
+      i++;
+      const val = (target / steps) * i / divisor;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.floor(val)) + suffix;
+      if (i >= steps) { 
+        clearInterval(tick); 
+        el.textContent = (target / divisor) + suffix; 
+      }
+    }, 1000 / fps);
+  }
+
+  /* ── Donation Logic ──────────────────────────────────── */
+
+  // Global functions for donation interaction (used by onclick in HTML)
+  window.selectAmount = function(amt) {
+    const customInput = document.getElementById('customAmount');
+    if (customInput) customInput.value = amt;
+    
+    // UI Feedback for preset buttons
+    document.querySelectorAll('.damount, .dbtn').forEach(btn => {
+      btn.classList.remove('selected');
+      if (btn.textContent.includes(amt.toLocaleString())) {
+        btn.classList.add('selected');
+      }
+    });
+  };
+
+  window.handleDonation = function() {
+    const amt = document.getElementById('customAmount')?.value || 0;
+    if (amt > 0) {
+      alert(`Thank you for choosing to support us with ₹${amt}! You will be redirected to our secure payment gateway.`);
+      // In a real scenario, this would redirect to a payment page
+    } else {
+      alert('Please select or enter a donation amount.');
+    }
+  };
+
+  // Legacy support for .dbtn elements if any remain
+  document.querySelectorAll('.dbtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const amt = btn.dataset.amt;
+      if (amt !== undefined) selectAmount(parseInt(amt));
+    });
+  });
+
+  /* ── Contact Form Simulation ─────────────────────────── */
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Show success message
+      if (formStatus) {
+        formStatus.style.display = 'block';
+        contactForm.style.opacity = '0.5';
+        contactForm.style.pointerEvents = 'none';
+        
+        setTimeout(() => {
+          contactForm.reset();
+          contactForm.style.opacity = '1';
+          contactForm.style.pointerEvents = 'all';
+          formStatus.style.display = 'none';
+        }, 5000);
+      } else {
+        alert('Thank you! Your message has been sent.');
+        contactForm.reset();
+      }
+    });
+  }
+
+  /* ── FAQ Accordion ───────────────────────────────────── */
+  const faqs = document.querySelectorAll('.faq-q');
+  faqs.forEach(q => {
+    q.addEventListener('click', () => {
+      const answer = q.nextElementSibling;
+      const isOpen = q.classList.contains('open');
+
+      // Close other open FAQ items
+      faqs.forEach(otherQ => {
+        if (otherQ !== q) {
+          otherQ.classList.remove('open');
+          if (otherQ.nextElementSibling) otherQ.nextElementSibling.classList.remove('open');
+        }
+      });
+
+      q.classList.toggle('open', !isOpen);
+      if (answer) answer.classList.toggle('open', !isOpen);
+    });
+  });
+
+})();
