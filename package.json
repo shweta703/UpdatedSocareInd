@@ -1,0 +1,13 @@
+{
+  "name": "socare-ind-website",
+  "private": true,
+  "description": "Static site + contact API (env-based SMTP)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "nodemailer": "^8.0.7"
+  }
+}

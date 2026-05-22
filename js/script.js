@@ -26,6 +26,7 @@
     const toggleMenu = () => {
       const open = hamburger.classList.toggle('open');
       mobileNav.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
       hamburger.setAttribute('aria-expanded', String(open));
     };
 
@@ -36,6 +37,7 @@
       a.addEventListener('click', () => {
         hamburger.classList.remove('open');
         mobileNav.classList.remove('open');
+        document.body.classList.remove('nav-open');
         hamburger.setAttribute('aria-expanded', 'false');
       });
     });
@@ -144,28 +146,157 @@
     });
   });
 
-  /* ── Contact Form Simulation ─────────────────────────── */
+  /* ── Contact Form (POST /api/contact) ───────────────── */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
+  const formError = document.getElementById('formError');
+
+  function showFormError(msg) {
+    if (!formError) return;
+    formError.textContent = msg;
+    formError.style.display = 'block';
+  }
+
+  function clearFormError() {
+    if (!formError) return;
+    formError.textContent = '';
+    formError.style.display = 'none';
+    contactForm?.querySelectorAll('.form-input-v2.input-error')?.forEach(el => {
+      el.classList.remove('input-error');
+    });
+  }
+
+  function validateContact() {
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const messageEl = document.getElementById('message');
+    const name = (nameEl?.value || '').trim();
+    const email = (emailEl?.value || '').trim();
+    const message = (messageEl?.value || '').trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    clearFormError();
+
+    if (!name) {
+      nameEl?.classList.add('input-error');
+      showFormError('Please enter your name.');
+      nameEl?.focus();
+      return null;
+    }
+    if (!emailOk) {
+      emailEl?.classList.add('input-error');
+      showFormError('Please enter a valid email address.');
+      emailEl?.focus();
+      return null;
+    }
+    if (message.length < 10) {
+      messageEl?.classList.add('input-error');
+      showFormError('Please enter a message of at least 10 characters.');
+      messageEl?.focus();
+      return null;
+    }
+    if (message.length > 5000) {
+      messageEl?.classList.add('input-error');
+      showFormError('Message is too long.');
+      messageEl?.focus();
+      return null;
+    }
+
+    const subjectEl = document.getElementById('subject');
+    return {
+      name,
+      email,
+      subject: subjectEl?.value || 'other',
+      message
+    };
+  }
+
+  /* ── Karnataka map pins ↔ location cards (contact page) ─ */
+  const kaBlock = document.querySelector('.ka-locations-block');
+  const kaPins = document.querySelectorAll('.ka-pin-btn');
+  const kaCards = document.querySelectorAll('.ka-loc-card');
+
+  if (kaBlock && kaPins.length && kaCards.length) {
+    const clearKaActive = () => {
+      kaPins.forEach(p => p.classList.remove('is-active'));
+      kaCards.forEach(c => c.classList.remove('is-active'));
+    };
+
+    const setKaActive = (loc) => {
+      if (!loc) return;
+      clearKaActive();
+      kaBlock.querySelector(`.ka-pin-btn[data-loc="${loc}"]`)?.classList.add('is-active');
+      kaBlock.querySelector(`.ka-loc-card[data-loc="${loc}"]`)?.classList.add('is-active');
+    };
+
+    kaPins.forEach(pin => {
+      const loc = pin.dataset.loc;
+      pin.addEventListener('mouseenter', () => setKaActive(loc));
+      pin.addEventListener('focus', () => setKaActive(loc));
+      pin.addEventListener('click', () => {
+        setKaActive(loc);
+        document.getElementById(`ka-loc-${loc}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    kaCards.forEach(card => {
+      card.addEventListener('mouseenter', () => setKaActive(card.dataset.loc));
+    });
+
+    kaBlock.addEventListener('mouseleave', (e) => {
+      if (!kaBlock.contains(e.relatedTarget)) clearKaActive();
+    });
+
+    kaBlock.addEventListener('focusout', (e) => {
+      if (!kaBlock.contains(e.relatedTarget)) clearKaActive();
+    });
+  }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    const submitBtn = document.getElementById('contactSubmitBtn');
+    const btnLabel = submitBtn?.querySelector('.btn-submit-text');
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      // Show success message
-      if (formStatus) {
-        formStatus.style.display = 'block';
-        contactForm.style.opacity = '0.5';
-        contactForm.style.pointerEvents = 'none';
-        
-        setTimeout(() => {
-          contactForm.reset();
-          contactForm.style.opacity = '1';
-          contactForm.style.pointerEvents = 'all';
-          formStatus.style.display = 'none';
-        }, 5000);
-      } else {
-        alert('Thank you! Your message has been sent.');
+      if (formStatus) formStatus.style.display = 'none';
+
+      const payload = validateContact();
+      if (!payload) return;
+
+      clearFormError();
+      const defaultLabel = btnLabel?.textContent || 'Send Message';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+      }
+      if (btnLabel) btnLabel.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          showFormError(data.error || 'Something went wrong. Please try again.');
+          return;
+        }
+
         contactForm.reset();
+        if (formStatus) {
+          formStatus.style.display = 'block';
+          formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch {
+        showFormError('Could not reach the server. If you are viewing files locally, run `npm start` and open the site from that address.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+        }
+        if (btnLabel) btnLabel.textContent = defaultLabel;
       }
     });
   }
