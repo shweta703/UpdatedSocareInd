@@ -6,7 +6,7 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 
 const PORT = Number(process.env.PORT) || 3000;
-const MAIL_TO = process.env.MAIL_TO || 'socare.ind@gmail.com';
+const MAIL_TO = process.env.MAIL_TO || 'societyscareforindigent@gmail.com';
 
 const SUBJECT_LABELS = {
   volunteer: 'Volunteer Interest',
@@ -120,6 +120,23 @@ function escapeHtml(s) {
 }
 
 const root = __dirname;
+
+/** Pretty URL aliases + legacy filename redirects (menu-aligned filenames are canonical). */
+const PAGE_ALIASES = {
+  '/about-socare-ind': '/about-socare-ind.html',
+  '/programs-facilities': '/programs-facilities.html',
+  '/mentor-young-minds': '/mentor-young-minds.html',
+  '/how-you-can-help': '/how-you-can-help.html',
+  '/about.html': '/about-socare-ind.html',
+  '/programs.html': '/programs-facilities.html',
+  '/challenges.html': '/mentor-young-minds.html',
+  '/contact.html': '/how-you-can-help.html'
+};
+
+Object.entries(PAGE_ALIASES).forEach(([alias, target]) => {
+  app.get(alias, (_req, res) => res.redirect(301, target));
+});
+
 app.use(express.static(root));
 
 app.listen(PORT, () => {

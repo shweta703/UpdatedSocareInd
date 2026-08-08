@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Karnataka Locations Map - SoCare Ind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Leaflet CSS (free, no API key required) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+  #karnataka-map {
+    width: 100%;
+    height: 500px; /* change height as needed */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .custom-pin {
+    width: 26px;
+    height: 26px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: relative;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+  .custom-pin.blue { background: #2563eb; }   /* Bangalore */
+  .custom-pin.orange { background: #ea580c; } /* Kalaburagi */
+  .leaflet-popup-content { font-size: 14px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<div id="karnataka-map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Initialize map centered on Karnataka
+  var map = L.map('karnataka-map').setView([15.1, 77.1], 6.5);
+
+  // Free OpenStreetMap tile layer
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Custom colored icon generator
+  function coloredIcon(colorClass) {
+    return L.divIcon({
+      className: '',
+      html: '<div class="custom-pin ' + colorClass + '"></div>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 26],
+      popupAnchor: [0, -26]
+    });
+  }
+
+  // Bangalore - SoCare Ind (blue marker)
+  L.marker([13.0073074, 77.520347], { icon: coloredIcon('blue') })
+    .addTo(map)
+    .bindPopup(
+      "<b>Society's Care for Indigent (SoCare Ind)</b><br>" +
+      "139, 2nd Main, 2nd Cross, LG Ramanna Layout,<br>" +
+      "Laggere, Bangalore \u2013 560058"
+    );
+
+  // Kalaburagi - GDA Layout, MSK Mill Colony (orange marker)
+  L.marker([17.3337181, 76.8129878], { icon: coloredIcon('orange') })
+    .addTo(map)
+    .bindPopup(
+      "<b>Gulbarga (Kalaburagi)</b><br>" +
+      "GDA Layout, MSK Mill Colony,<br>" +
+      "Kalaburagi \u2013 585103, KA, INDIA"
+    );
+
+  // Fit map to show both markers nicely
+  var bounds = L.latLngBounds([
+    [13.0073074, 77.520347],
+    [17.3337181, 76.8129878]
+  ]);
+  map.fitBounds(bounds, { padding: [50, 50] });
+</script>
+
+</body>
+</html>

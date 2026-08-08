@@ -23,23 +23,36 @@
 
   /* ── Mobile Navigation ────────────────────────────────── */
   if (hamburger && mobileNav) {
-    const toggleMenu = () => {
-      const open = hamburger.classList.toggle('open');
+    const setMenuOpen = (open) => {
+      hamburger.classList.toggle('open', open);
       mobileNav.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
       hamburger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        mobileNav.removeAttribute('hidden');
+      } else {
+        // Allow CSS exit animation before hiding from a11y tree
+        window.setTimeout(() => {
+          if (!mobileNav.classList.contains('open')) {
+            mobileNav.setAttribute('hidden', '');
+          }
+        }, 280);
+      }
     };
+
+    const toggleMenu = () => setMenuOpen(!hamburger.classList.contains('open'));
 
     hamburger.addEventListener('click', toggleMenu);
 
-    // Close mobile nav when a link is clicked
     mobileNav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.classList.remove('nav-open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && hamburger.classList.contains('open')) {
+        setMenuOpen(false);
+        hamburger.focus();
+      }
     });
   }
 
@@ -211,36 +224,91 @@
     };
   }
 
-  /* ── Karnataka map pins ↔ location cards (contact page) ─ */
+  /* ── Karnataka Leaflet map ↔ location cards (contact page) ─ */
   const kaBlock = document.querySelector('.ka-locations-block');
-  const kaPins = document.querySelectorAll('.ka-pin-btn');
+  const kaMapEl = document.getElementById('karnataka-map');
   const kaCards = document.querySelectorAll('.ka-loc-card');
 
-  if (kaBlock && kaPins.length && kaCards.length) {
+  if (kaBlock && kaMapEl && typeof L !== 'undefined') {
+    const locations = {
+      bangalore: {
+        latlng: [13.0073074, 77.520347],
+        colorClass: 'ka-leaflet-pin--bangalore',
+        popup:
+          "<b>Society's Care for Indigent (SoCare Ind)</b><br>" +
+          '139, 2nd Main, 2nd Cross, LG Ramanna Layout,<br>' +
+          'Laggere, Bangalore – 560058'
+      },
+      gulbarga: {
+        latlng: [17.3337181, 76.8129878],
+        colorClass: 'ka-leaflet-pin--gulbarga',
+        popup:
+          '<b>Gulbarga (Kalaburagi)</b><br>' +
+          'GDA Layout, MSK Mill Colony,<br>' +
+          'Kalaburagi – 585103, KA, INDIA'
+      }
+    };
+
+    const markers = {};
+
     const clearKaActive = () => {
-      kaPins.forEach(p => p.classList.remove('is-active'));
-      kaCards.forEach(c => c.classList.remove('is-active'));
+      kaCards.forEach((c) => c.classList.remove('is-active'));
+      Object.keys(markers).forEach((key) => {
+        markers[key].getElement()?.querySelector('.ka-leaflet-pin')?.classList.remove('is-active');
+      });
     };
 
     const setKaActive = (loc) => {
       if (!loc) return;
       clearKaActive();
-      kaBlock.querySelector(`.ka-pin-btn[data-loc="${loc}"]`)?.classList.add('is-active');
       kaBlock.querySelector(`.ka-loc-card[data-loc="${loc}"]`)?.classList.add('is-active');
+      markers[loc]?.getElement()?.querySelector('.ka-leaflet-pin')?.classList.add('is-active');
     };
 
-    kaPins.forEach(pin => {
-      const loc = pin.dataset.loc;
-      pin.addEventListener('mouseenter', () => setKaActive(loc));
-      pin.addEventListener('focus', () => setKaActive(loc));
-      pin.addEventListener('click', () => {
-        setKaActive(loc);
-        document.getElementById(`ka-loc-${loc}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const map = L.map(kaMapEl, { scrollWheelZoom: false }).setView([15.1, 77.1], 6.5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const coloredIcon = (colorClass) =>
+      L.divIcon({
+        className: '',
+        html: `<div class="ka-leaflet-pin ${colorClass}"></div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 26],
+        popupAnchor: [0, -26]
       });
+
+    Object.keys(locations).forEach((loc) => {
+      const info = locations[loc];
+      const marker = L.marker(info.latlng, { icon: coloredIcon(info.colorClass) })
+        .addTo(map)
+        .bindPopup(info.popup);
+
+      marker.on('click', () => setKaActive(loc));
+      marker.on('popupopen', () => setKaActive(loc));
+      markers[loc] = marker;
     });
 
-    kaCards.forEach(card => {
-      card.addEventListener('mouseenter', () => setKaActive(card.dataset.loc));
+    map.fitBounds(
+      L.latLngBounds(Object.values(locations).map((l) => l.latlng)),
+      { padding: [50, 50] }
+    );
+
+    setTimeout(() => map.invalidateSize(), 120);
+    window.addEventListener('resize', () => map.invalidateSize());
+
+    kaCards.forEach((card) => {
+      const loc = card.dataset.loc;
+      card.addEventListener('mouseenter', () => setKaActive(loc));
+      card.addEventListener('focus', () => setKaActive(loc));
+      card.addEventListener('click', () => {
+        setKaActive(loc);
+        markers[loc]?.openPopup();
+        map.panTo(locations[loc].latlng, { animate: true });
+      });
     });
 
     kaBlock.addEventListener('mouseleave', (e) => {
@@ -250,6 +318,32 @@
     kaBlock.addEventListener('focusout', (e) => {
       if (!kaBlock.contains(e.relatedTarget)) clearKaActive();
     });
+  } else if (kaBlock) {
+    const kaPins = document.querySelectorAll('.ka-pin-btn');
+    if (kaPins.length && kaCards.length) {
+      const clearKaActive = () => {
+        kaPins.forEach((p) => p.classList.remove('is-active'));
+        kaCards.forEach((c) => c.classList.remove('is-active'));
+      };
+      const setKaActive = (loc) => {
+        if (!loc) return;
+        clearKaActive();
+        kaBlock.querySelector(`.ka-pin-btn[data-loc="${loc}"]`)?.classList.add('is-active');
+        kaBlock.querySelector(`.ka-loc-card[data-loc="${loc}"]`)?.classList.add('is-active');
+      };
+      kaPins.forEach((pin) => {
+        const loc = pin.dataset.loc;
+        pin.addEventListener('mouseenter', () => setKaActive(loc));
+        pin.addEventListener('focus', () => setKaActive(loc));
+        pin.addEventListener('click', () => {
+          setKaActive(loc);
+          document.getElementById(`ka-loc-${loc}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      kaCards.forEach((card) => {
+        card.addEventListener('mouseenter', () => setKaActive(card.dataset.loc));
+      });
+    }
   }
 
   if (contactForm) {

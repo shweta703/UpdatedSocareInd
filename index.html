@@ -9,7 +9,7 @@
   <title>Home | Socare Ind</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -20,37 +20,34 @@
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
       <div class="nav-brand">
-        <img src="img/SSP Logo.jpg" alt="Sringeri Sharada Peetham Logo" class="nav-ssp-logo">
+        <img src="img/SSP Logo.jpg" alt="Sringeri Sharada Peetham Logo" class="nav-ssp-logo" width="56" height="56">
         <span class="nav-brand-text">A unit of<br>Sringeri Sharada Peetham</span>
       </div>
 
       <ul class="nav-links" role="list">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About Socare Ind</a></li>
-        <li><a href="programs.html">Programs &amp; Facilities</a></li>
-        <li><a href="challenges.html">Mentor Young Minds</a></li>
-        <li><a href="contact.html">How You Can Help</a></li>
-        <li><a href="reports.html">Reports &amp; Transparency</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about-socare-ind.html">About Socare Ind</a></li>
+        <li><a href="programs-facilities.html">Programs &amp; Facilities</a></li>
+        <li><a href="mentor-young-minds.html">Mentor Young Minds</a></li>
+        <li><a href="how-you-can-help.html">How You Can Help</a></li>
       </ul>
 
-      <div class="nav-actions">
-        <a href="index.html" class="nav-logo" aria-label="Socare Ind Home">
-          <img src="img/SoCare-Branding-Logo.png" alt="Socare Ind Logo" class="nav-logo-img">
-        </a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a href="index.html" class="nav-logo" aria-label="Socare Ind Home">
+        <img src="img/SoCare-Branding-Logo.png" alt="Socare Ind Logo" class="nav-logo-img" width="120" height="40">
+      </a>
+
+      <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
-  <div class="mobile-nav" id="mobileNav" role="menu">
-    <a href="index.html" role="menuitem">Home</a>
-    <a href="about.html" role="menuitem">About Socare Ind</a>
-    <a href="programs.html" role="menuitem">Programs & Facilities</a>
-    <a href="challenges.html" role="menuitem">Mentor Young Minds</a>
-    <a href="contact.html" role="menuitem">How You Can Help</a>
-    <a href="reports.html" role="menuitem">Reports & Transparency</a>
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation" hidden>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about-socare-ind.html">About Socare Ind</a>
+    <a href="programs-facilities.html">Programs &amp; Facilities</a>
+    <a href="mentor-young-minds.html">Mentor Young Minds</a>
+    <a href="how-you-can-help.html">How You Can Help</a>
   </div>
 
   <main>
@@ -65,24 +62,24 @@
           <p class="reveal">Socare Ind is dedicated to providing shelter, education, and healthcare to children of
             prisoners, helping them break the cycle of darkness and become contributors to society.</p>
           <div class="hero-btns reveal">
-            <a href="reports.html" class="btn-hero-primary">Donate Now</a>
-            <a href="contact.html" class="btn-hero-outline">Volunteer With Us</a>
+            <a href="how-you-can-help.html" class="btn-hero-primary">Donate Now</a>
+            <a href="how-you-can-help.html" class="btn-hero-outline">Volunteer With Us</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════ ABOUT US ══════════ -->
-    <section class="challenges-sec bg-white sec-pad" aria-labelledby="about-heading" style="padding-bottom: 0;">
+    <section class="challenges-sec bg-white sec-pad about-home" aria-labelledby="about-heading">
       <div class="wrap">
         <div class="split-2">
           <div class="reveal-l">
-            <img src="img/About Socare.jpg" alt="About Socare Ind" loading="lazy" class="ch-img"
-              style="box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <img src="img/About Socare.jpg" alt="About Socare Ind" loading="lazy" class="ch-img about-home-img"
+              width="560" height="400">
           </div>
           <div class="ch-text reveal-r">
-            <h2 class="heading" id="about-heading" style="text-align: left;">About Us</h2>
-            <h3 style="color: var(--orange); margin-bottom: 15px;">Socare</h3>
+            <h2 class="heading" id="about-heading">About Us</h2>
+            <h3 class="section-accent">Socare</h3>
             <p>Socare Ind (Society’s Care for Indigent) is the labour of love of the late Mr V Mani and Mrs Saroji Mani,
               who started the organization in 1999, post retirement as an Assistant General Manager, Reserve Bank of
               India. Born into a middle class family, he grew up with good morals and values, building a strong
@@ -90,7 +87,7 @@
               he observed children crying outside the gates. With the breadwinner of the family in prison, these
               children had absolutely no support from society. Before retirement, he decided to contribute towards
               making life better for these children.</p>
-            <a href="about.html" class="btn-resp">Read More</a>
+            <a href="about-socare-ind.html" class="btn-resp">Read More</a>
           </div>
         </div>
       </div>
@@ -98,74 +95,76 @@
 
     <!-- ══════════ IMPACT AT A GLANCE ══════════ -->
     <section class="impact-sec" aria-labelledby="stats-heading">
-      <h2 class="heading-c reveal" id="stats-heading">Our Impact at a Glance</h2>
-      <div class="stats-row" role="list">
-        <div class="stat-item sc" role="listitem">
-          <div class="stat-icon">🎓</div>
-          <div class="stat-num"><span data-target="230" data-suffix="+">0</span></div>
-          <div class="stat-lbl">Children in Residence</div>
-        </div>
-        <div class="stat-item sc" role="listitem">
-          <div class="stat-icon">📅</div>
-          <div class="stat-num"><span data-target="25" data-suffix="Yrs">0</span></div>
-          <div class="stat-lbl">Legacy of Care</div>
-        </div>
-        <div class="stat-item sc" role="listitem">
-          <div class="stat-icon">🏠</div>
-          <div class="stat-num"><span data-target="3">0</span></div>
-          <div class="stat-lbl">Modern Hostels</div>
-        </div>
-        <div class="stat-item sc" role="listitem">
-          <div class="stat-icon">📜</div>
-          <div class="stat-num"><span data-target="80" data-suffix="G">0</span></div>
-          <div class="stat-lbl">Tax Exempt Status</div>
+      <div class="wrap">
+        <h2 class="heading-c reveal" id="stats-heading">Our Impact at a Glance</h2>
+        <div class="stats-row" role="list">
+          <div class="stat-item sc" role="listitem">
+            <div class="stat-icon" aria-hidden="true">🎓</div>
+            <div class="stat-num"><span data-target="230" data-suffix="+">0</span></div>
+            <div class="stat-lbl">Children in Residence</div>
+          </div>
+          <div class="stat-item sc" role="listitem">
+            <div class="stat-icon" aria-hidden="true">📅</div>
+            <div class="stat-num"><span data-target="25" data-suffix="Yrs">0</span></div>
+            <div class="stat-lbl">Legacy of Care</div>
+          </div>
+          <div class="stat-item sc" role="listitem">
+            <div class="stat-icon" aria-hidden="true">🏠</div>
+            <div class="stat-num"><span data-target="3">0</span></div>
+            <div class="stat-lbl">Modern Hostels</div>
+          </div>
+          <div class="stat-item sc" role="listitem">
+            <div class="stat-icon" aria-hidden="true">📜</div>
+            <div class="stat-num"><span data-target="80" data-suffix="G">0</span></div>
+            <div class="stat-lbl">Tax Exempt Status</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ══════════ OUR WORK IN ACTION ══════════ -->
-    <section class="work-sec sec-pad" aria-labelledby="work-heading" style="padding-top: 0;">
+    <section class="work-sec" aria-labelledby="work-heading">
       <div class="wrap">
         <h2 class="heading reveal" id="work-heading">Our Work in Action</h2>
         <p class="subtext reveal">Explore how Socare Ind creates lasting change through dedicated programs and safe,
           nurturing environments for children.</p>
 
         <div class="grid-3">
-          <div class="pcard sc">
+          <article class="pcard sc">
             <div class="pcard-img">
-              <img src="img/Socare-gallery-11.jpg" alt="Holistic Education" loading="lazy">
+              <img src="img/SAN_1232.JPG" alt="Children engaged in holistic education at SoCare Ind" loading="lazy" width="400" height="240">
               <div class="pcard-overlay">Holistic Education</div>
             </div>
             <div class="pcard-body">
               <p>Empowering children who are primary school goers. Our students excel academically, with many holding
                 high ranks in their schools and colleges.</p>
-              <a href="programs.html" class="lm-btn">LEARN MORE</a>
+              <a href="programs-facilities.html" class="lm-btn">Learn More</a>
             </div>
-          </div>
+          </article>
 
-          <div class="pcard sc">
+          <article class="pcard sc">
             <div class="pcard-img">
-              <img src="img/Socare-gallery-12.jpg" alt="All-round Development" loading="lazy">
+              <img src="img/Socare-gallery-8.jpg" alt="Children in sports and arts for all-round development" loading="lazy" width="400" height="240">
               <div class="pcard-overlay">All-round Development</div>
             </div>
             <div class="pcard-body">
               <p>Beyond academics, our children shine in sports, painting, dance, and music. We provide coaching in
                 Karate and classical arts to foster confidence.</p>
-              <a href="programs.html" class="lm-btn">LEARN MORE</a>
+              <a href="programs-facilities.html" class="lm-btn">Learn More</a>
             </div>
-          </div>
+          </article>
 
-          <div class="pcard sc">
+          <article class="pcard sc">
             <div class="pcard-img">
-              <img src="img/Socare-gallery-13.jpg" alt="Modern Infrastructure" loading="lazy">
+              <img src="img/SAN_1303.JPG" alt="Modern hostel infrastructure at SoCare Ind" loading="lazy" width="400" height="240">
               <div class="pcard-overlay">Modern Infrastructure</div>
             </div>
             <div class="pcard-body">
               <p>Our custom-built hostels in Laggere (Bangalore) and Gulbarga feature clean living, common kitchens,
                 well-equipped libraries, and IT labs.</p>
-              <a href="programs.html" class="lm-btn">LEARN MORE</a>
+              <a href="programs-facilities.html" class="lm-btn">Learn More</a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -173,7 +172,7 @@
     <!-- ══════════ CHALLENGES / DRIVING SOLUTIONS ══════════ -->
     <section class="challenges-sec sec-pad bg-alt" aria-labelledby="ch-heading">
       <div class="wrap">
-        <div class="ch-header reveal" style="margin-bottom: 48px; text-align: center;">
+        <div class="ch-header reveal">
           <h2 class="heading" id="ch-heading">Facing Challenges, Driving Solutions</h2>
           <p class="subtext">Learn about the critical issues affecting children today and how
             Socare Ind is actively responding with innovative projects and strong partnerships.</p>
@@ -181,7 +180,7 @@
 
         <div class="split-2">
           <div class="reveal-l">
-            <img src="img/Socare-gallery-12.jpg" alt="Driving Solutions" loading="lazy" class="ch-img">
+            <img src="img/Socare-gallery-12.jpg" alt="Driving Solutions" loading="lazy" class="ch-img" width="560" height="400">
           </div>
           <div class="ch-text reveal-r">
             <h3>Society's Care for Indigent</h3>
@@ -189,73 +188,69 @@
               children of prisoners who were left with no care. Today, we manage state-of-the-art facilities that ensure
               every child has the opportunity to rise above their circumstances and contribute meaningfully to the
               nation.</p>
-            <a href="about.html" class="btn-resp">Our Full Story</a>
+            <a href="about-socare-ind.html" class="btn-resp">Our Full Story</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer-minimal">
+  <footer class="site-footer" role="contentinfo">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h5>About Us</h5>
-          <ul role="list">
-            <li><a href="about.html">Our Mission</a></li>
-            <li><a href="about.html">Our Journey</a></li>
-            <li><a href="about.html">Privacy Policy</a></li>
-          </ul>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-link" aria-label="Socare Ind Home">
+            <img src="img/SoCare-Branding-Logo.png" alt="Socare Ind" class="footer-logo" width="140" height="46">
+          </a>
+          <p class="footer-mission">Empowering children of prisoners through shelter, education, and healthcare — helping them build a brighter future for themselves and society.</p>
+
+          <div class="footer-social-row">
+        <a href="#" class="soc-link" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/socare_ind/" target="_blank" rel="noopener noreferrer" class="soc-link" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/socare-ind-6800433aa/" target="_blank" rel="noopener noreferrer" class="soc-link" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" class="soc-link" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
         </div>
-        <div class="footer-col">
-          <h5>What We Do</h5>
+
+        <nav class="footer-nav" aria-label="Footer quick links">
+          <h5>Quick Links</h5>
           <ul role="list">
-            <li><a href="programs.html">Facilities</a></li>
-            <li><a href="programs.html">Programs</a></li>
-            <li><a href="challenges.html">Challenges</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-socare-ind.html">About Socare Ind</a></li>
+            <li><a href="programs-facilities.html">Programs &amp; Facilities</a></li>
+            <li><a href="mentor-young-minds.html">Mentor Young Minds</a></li>
+            <li><a href="how-you-can-help.html">How You Can Help</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Get Involved</h5>
-          <ul role="list">
-            <li><a href="reports.html">Donate</a></li>
-            <li><a href="contact.html">Volunteer</a></li>
-            <li><a href="about.html">Awards</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Transparency</h5>
-          <ul role="list">
-            <li><a href="reports.html">Annual Reports</a></li>
-            <li><a href="reports.html">Tax Status</a></li>
-            <li><a href="reports.html">Impact Statistics</a></li>
-          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h5>Contact Information</h5>
+          <address>
+            <p>Society's Care for Indigent (SoCare Ind)<br>
+              139, 2nd Main, 2nd Cross, LG Ramanna Layout,<br>
+              Laggere, Bangalore – 560058</p>
+            <p><a href="mailto:societyscareforindigent@gmail.com">societyscareforindigent@gmail.com</a></p>
+            <p><a href="tel:+919886902439">9886902439</a> / <a href="tel:+918029903636">08029903636</a></p>
+          </address>
         </div>
       </div>
-                  <div class="footer-bottom-bar">
-                <p class="footer-copy-txt">Copyright &copy; 2026 SoCareInd | Powered by <a href="https://asteyaservices.com/" target="_blank" style="color:#999;text-decoration:none;">Asteya services</a></p>
-                <div class="footer-social-block">
-                    <span class="footer-social-label">Follow Our Journey</span>
-                    <div class="footer-social-icons">
-                        <a href="#" class="soc-link" aria-label="Facebook">
-                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                        <a href="#" class="soc-link" aria-label="Instagram">
-                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ig-g" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig-g)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                        <a href="#" class="soc-link" aria-label="LinkedIn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        </a>
-                        <a href="#" class="soc-link" aria-label="YouTube">
-                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Socare Ind. All Rights Reserved.</p>
+        <p class="footer-credit">Designed with <span aria-hidden="true">❤️</span><span class="sr-only">love</span> · Powered by <a href="https://asteyaservices.com/" target="_blank" rel="noopener noreferrer">Asteya Services</a></p>
+      </div>
     </div>
   </footer>
 
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 
   <script src="js/script.js"></script>
 </body>
