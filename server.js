@@ -29,6 +29,16 @@ function stripCrlf(s) {
 const app = express();
 app.use(express.json({ limit: '48kb' }));
 
+/** Public frontend config (Web3Forms access key is designed for client-side use). */
+app.get('/js/runtime-config.js', (_req, res) => {
+  const web3formsAccessKey = process.env.WEB3FORMS_ACCESS_KEY || '';
+  res.type('application/javascript');
+  res.set('Cache-Control', 'no-store');
+  res.send(
+    `window.SOCARE_CONFIG=${JSON.stringify({ web3formsAccessKey })};`
+  );
+});
+
 app.post('/api/contact', async (req, res) => {
   const raw = req.body || {};
   const name = stripCrlf(String(raw.name || '')).trim();
@@ -140,6 +150,11 @@ Object.entries(PAGE_ALIASES).forEach(([alias, target]) => {
 app.use(express.static(root));
 
 app.listen(PORT, () => {
-  console.log(`SoCare site + contact API at http://localhost:${PORT}`);
-  console.log(`Delivering messages to: ${MAIL_TO}`);
+  console.log(`SoCare site at http://localhost:${PORT}`);
+  const key = process.env.WEB3FORMS_ACCESS_KEY;
+  console.log(
+    key
+      ? 'Contact form: Web3Forms configured'
+      : 'Contact form: set WEB3FORMS_ACCESS_KEY in .env'
+  );
 });

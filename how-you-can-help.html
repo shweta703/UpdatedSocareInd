@@ -322,6 +322,9 @@
                     <div class="form-card-v2">
                         <h3 class="get-in-touch-form-title">Send a Message</h3>
                         <form id="contactForm" novalidate>
+                            <input type="hidden" name="access_key" id="web3formsAccessKey" value="">
+                            <!-- Web3Forms honeypot (hidden) — do not remove -->
+                            <input type="checkbox" name="botcheck" class="web3forms-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                             <div id="formError" class="form-error-msg" style="display: none; margin-bottom: 20px;" role="alert" aria-live="polite"></div>
                             <div class="form-row-v2">
                                 <div class="form-group-v2">
@@ -335,7 +338,7 @@
                             </div>
                             <div class="form-group-v2">
                                 <label for="subject" class="form-label-v2">Subject</label>
-                                <select id="subject" name="subject" class="form-input-v2">
+                                <select id="subject" name="subject" class="form-input-v2" required>
                                     <option value="volunteer">Volunteer Interest</option>
                                     <option value="donation">Donation Inquiry</option>
                                     <option value="visit">Visit Request</option>
@@ -352,7 +355,7 @@
                             </button>
                         </form>
                         <div id="formStatus" class="form-success" style="display: none; margin-top: 25px;" role="status" aria-live="polite">
-                            Thank you! Your message was sent. We will get back to you soon.
+                            Thank you! Your message has been sent successfully.
                         </div>
                     </div>
                 </div>
@@ -419,6 +422,7 @@
   </footer>
     <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/runtime-config.js"></script>
     <script src="js/script.js"></script>
 </body>
 

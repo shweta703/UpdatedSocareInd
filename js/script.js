@@ -159,10 +159,17 @@
     });
   });
 
-  /* ── Contact Form (POST /api/contact) ───────────────── */
+  /* ── Contact Form (Web3Forms) ───────────────────────── */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const formError = document.getElementById('formError');
+
+  const SUBJECT_LABELS = {
+    volunteer: 'Volunteer Interest',
+    donation: 'Donation Inquiry',
+    visit: 'Visit Request',
+    other: 'Other'
+  };
 
   function showFormError(msg) {
     if (!formError) return;
@@ -179,12 +186,22 @@
     });
   }
 
+  function getWeb3FormsAccessKey() {
+    const fromInput = document.getElementById('web3formsAccessKey')?.value?.trim();
+    if (fromInput) return fromInput;
+    const fromConfig = window.SOCARE_CONFIG?.web3formsAccessKey;
+    if (typeof fromConfig === 'string' && fromConfig.trim()) return fromConfig.trim();
+    return '';
+  }
+
   function validateContact() {
     const nameEl = document.getElementById('name');
     const emailEl = document.getElementById('email');
+    const subjectEl = document.getElementById('subject');
     const messageEl = document.getElementById('message');
     const name = (nameEl?.value || '').trim();
     const email = (emailEl?.value || '').trim();
+    const subject = (subjectEl?.value || '').trim();
     const message = (messageEl?.value || '').trim();
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -202,6 +219,12 @@
       emailEl?.focus();
       return null;
     }
+    if (!subject || !SUBJECT_LABELS[subject]) {
+      subjectEl?.classList.add('input-error');
+      showFormError('Please choose a valid subject.');
+      subjectEl?.focus();
+      return null;
+    }
     if (message.length < 10) {
       messageEl?.classList.add('input-error');
       showFormError('Please enter a message of at least 10 characters.');
@@ -215,11 +238,11 @@
       return null;
     }
 
-    const subjectEl = document.getElementById('subject');
     return {
       name,
       email,
-      subject: subjectEl?.value || 'other',
+      subject,
+      subjectLabel: SUBJECT_LABELS[subject],
       message
     };
   }
@@ -349,6 +372,11 @@
   if (contactForm) {
     const submitBtn = document.getElementById('contactSubmitBtn');
     const btnLabel = submitBtn?.querySelector('.btn-submit-text');
+    const accessKeyInput = document.getElementById('web3formsAccessKey');
+    const configuredKey = getWeb3FormsAccessKey();
+    if (accessKeyInput && configuredKey) {
+      accessKeyInput.value = configuredKey;
+    }
 
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -356,6 +384,20 @@
 
       const payload = validateContact();
       if (!payload) return;
+
+      const accessKey = getWeb3FormsAccessKey();
+      if (!accessKey) {
+        showFormError('Contact form is not configured. Add your Web3Forms Access Key to .env (WEB3FORMS_ACCESS_KEY).');
+        return;
+      }
+
+      const botcheck = contactForm.querySelector('[name="botcheck"]');
+      if (botcheck?.checked) {
+        contactForm.reset();
+        if (accessKeyInput) accessKeyInput.value = accessKey;
+        if (formStatus) formStatus.style.display = 'block';
+        return;
+      }
 
       clearFormError();
       const defaultLabel = btnLabel?.textContent || 'Send Message';
@@ -365,26 +407,39 @@
       }
       if (btnLabel) btnLabel.textContent = 'Sending...';
 
+      const body = {
+        access_key: accessKey,
+        name: payload.name,
+        email: payload.email,
+        subject: payload.subjectLabel,
+        message: payload.message,
+        from_name: payload.name
+      };
+
       try {
-        const res = await fetch('/api/contact', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(body)
         });
         const data = await res.json().catch(() => ({}));
 
-        if (!res.ok) {
-          showFormError(data.error || 'Something went wrong. Please try again.');
+        if (!res.ok || data.success === false) {
+          showFormError(data.message || 'Something went wrong. Please try again.');
           return;
         }
 
         contactForm.reset();
+        if (accessKeyInput) accessKeyInput.value = accessKey;
         if (formStatus) {
           formStatus.style.display = 'block';
           formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       } catch {
-        showFormError('Could not reach the server. If you are viewing files locally, run `npm start` and open the site from that address.');
+        showFormError('Something went wrong. Please try again.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
